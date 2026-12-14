@@ -1,0 +1,26 @@
+name: Validate reference examples
+
+# Issue #1: cdr-examples.json drifted from cdr-schema.yaml (the schema never
+# allowed null, while every example used it). This keeps the two together:
+# any change to the schema or the examples must keep all six reference
+# records valid against #/components/schemas/CallRecord.
+on:
+  push:
+    paths: ['cdr-schema.yaml', 'cdr-examples.json', 'tools/validate_examples.py']
+  pull_request:
+    paths: ['cdr-schema.yaml', 'cdr-examples.json', 'tools/validate_examples.py']
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install validator dependencies
+        run: pip install pyyaml jsonschema referencing openapi-spec-validator
+      - name: Validate the OpenAPI document itself
+        run: python -c "from openapi_spec_validator import validate; import yaml; validate(yaml.safe_load(open('cdr-schema.yaml')))"
+      - name: Validate every example against the schema
+        run: python tools/validate_examples.py

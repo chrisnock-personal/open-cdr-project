@@ -64,6 +64,7 @@ This is not a commercial project. There is no product to sell. The goal is simpl
 | `cdr-schema.yaml` | OpenAPI 3.1 machine-readable CDR schema |
 | `CDR_Field_Definitions_v1.0.0.pdf` | Human-readable field definitions and API guidelines |
 | `cdr-examples.json` | Example CDR API responses for five common call scenarios |
+| `tools/validate_examples.py` | Checks every example record against the schema (`pip install pyyaml jsonschema referencing`, then `python tools/validate_examples.py`) |
 
 ### Example Scenarios Covered
 

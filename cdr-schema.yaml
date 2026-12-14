@@ -282,10 +282,13 @@ components:
           example: "cc2e4b91-3f7a-4d2e-b123-8f0a1c9e5d73"
 
         parentCallId:
-          type: string
+          # issue #1: reference examples carry null for a leg with no parent;
+          # OpenAPI 3.1 allows null only when the type list says so.
+          type: [string, "null"]
           description: |
             **[Optional]** Call ID of the parent leg from which this leg was spawned
             (e.g. on transfer or barge). Used to reconstruct related call chains.
+            `null` when this leg has no parent.
           example: "a1b2c3d4-0000-0000-0000-111122223333"
 
         relatedCallIds:
@@ -405,10 +408,16 @@ components:
 
         # ── Routing ──
         callSource:
-          $ref: '#/components/schemas/CallSource'
+          # issue #1: null when the source is unknown; OpenAPI 3.1 has no
+          # `nullable`, so null has to be allowed explicitly.
+          anyOf:
+            - $ref: '#/components/schemas/CallSource'
+            - type: "null"
 
         wrapUpInfo:
-          $ref: '#/components/schemas/WrapUpInfo'
+          anyOf:
+            - $ref: '#/components/schemas/WrapUpInfo'
+            - type: "null"
 
         # ── Participants ──
         participants:
@@ -501,10 +510,12 @@ components:
           example: "2341"
 
         userId:
-          type: string
+          # issue #1: external parties have no switch user id; the reference
+          # examples carry null there.
+          type: [string, "null"]
           description: |
             **[Required if internal party]** Unique user ID as known to the switch
-            (username, AgentId, TraderId). Omit for external parties.
+            (username, AgentId, TraderId). `null` (or omitted) for external parties.
           example: "jsmith"
 
         displayName:
@@ -513,17 +524,20 @@ components:
           example: "John Smith"
 
         deviceId:
-          type: string
-          description: "**[Optional]** Unique device/client ID as known to the switch."
+          type: [string, "null"]
+          description: "**[Optional]** Unique device/client ID as known to the switch. `null` when unknown."
           example: "device-0042"
 
         device:
-          $ref: '#/components/schemas/DeviceInfo'
+          anyOf:
+            - $ref: '#/components/schemas/DeviceInfo'
+            - type: "null"
 
         group:
-          type: string
+          type: [string, "null"]
           description: |
             **[Required]** Group or Skill Group this participant belongs to.
+            `null` for parties outside any group (e.g. external callers).
           example: "trading-floor-london"
 
         recordingConfig:
@@ -551,13 +565,13 @@ components:
           example: "2024-06-01T08:12:47.000Z"
 
         slotNumber:
-          type: string
-          description: "**[Optional - Trading]** Trading turret slot number."
+          type: [string, "null"]
+          description: "**[Optional - Trading]** Trading turret slot number. `null` outside turrets."
           example: "slot-3"
 
         handsetInfo:
-          type: string
-          description: "**[Optional - Trading]** Handset/speaker identifier in use."
+          type: [string, "null"]
+          description: "**[Optional - Trading]** Handset/speaker identifier in use. `null` when not applicable."
           example: "HS1"
 
     # ── Device Info ──
@@ -594,8 +608,8 @@ components:
           description: "**[Optional]** Audio codec negotiated for this participant."
           example: "G.722"
         videoCodec:
-          type: string
-          description: "**[Optional]** Video codec negotiated for this participant (if applicable)."
+          type: [string, "null"]
+          description: "**[Optional]** Video codec negotiated for this participant (if applicable). `null` for audio-only calls."
           example: "H.264"
 
     # ── Call Event ──
@@ -652,10 +666,11 @@ components:
           example: "p1"
 
         targetParticipantId:
-          type: string
+          type: [string, "null"]
           description: |
             **[Optional]** ID of the participant targeted by this event
-            (e.g. the party being transferred to).
+            (e.g. the party being transferred to). `null` when the event
+            has no target.
           example: "p2"
 
         detail:
