@@ -836,6 +836,22 @@ components:
           type: number
           description: "**[Optional]** Average network latency in milliseconds."
           example: 18.5
+        concealmentRatio:
+          type: number
+          minimum: 0.0
+          maximum: 1.0
+          description: "**[Optional]** Cumulative concealment ratio (CCR), 0 to 1, from CUCM CMR."
+          example: 0.012
+        concealedSeconds:
+          type: number
+          minimum: 0.0
+          description: "**[Optional]** Seconds with concealed audio (CS), from CUCM CMR."
+          example: 4.0
+        severelyConcealedSeconds:
+          type: number
+          minimum: 0.0
+          description: "**[Optional]** Seconds with severely concealed audio (SCS), from CUCM CMR."
+          example: 1.0
         jitterMs:
           type: number
           description: "**[Optional]** Average jitter in milliseconds."
