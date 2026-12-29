@@ -156,7 +156,7 @@ components:
       description: |
         Exclusive end of the query window (UTC, ISO 8601).
         Records whose `endTime` falls within this window are included,
-        even if their `startTime` is before `startTime`.
+        even if their `startTime` is before the window start.
       schema:
         type: string
         format: date-time
