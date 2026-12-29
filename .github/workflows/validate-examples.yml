@@ -6,9 +6,9 @@ name: Validate reference examples
 # records valid against #/components/schemas/CallRecord.
 on:
   push:
-    paths: ['cdr-schema.yaml', 'cdr-examples.json', 'tools/validate_examples.py']
+    paths: ['cdr-schema.yaml', 'cdr-examples.json', 'tools/validate_examples.py', '.github/workflows/validate-examples.yml']
   pull_request:
-    paths: ['cdr-schema.yaml', 'cdr-examples.json', 'tools/validate_examples.py']
+    paths: ['cdr-schema.yaml', 'cdr-examples.json', 'tools/validate_examples.py', '.github/workflows/validate-examples.yml']
 
 jobs:
   validate:
